@@ -1305,6 +1305,11 @@ html:has(#theme-switch:checked) .fan-card {
 .fc-ext.blue { color: #3b9eff; }
 .fc-ext.red { color: #ff6b6b; }
 
+.fc-4 .fc-ext,
+.fc-5 .fc-ext {
+  text-align: right;
+}
+
 .fc-bar {
   height: 5px;
   border-radius: 3px;
