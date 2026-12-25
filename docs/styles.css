@@ -74,8 +74,9 @@
   }
 }
 
-/* Pure CSS manual theme toggle support */
+/* Manual toggle when OS is Light -> switch to Windows 11 Black */
 html:has(#theme-switch:checked) {
+  color-scheme: dark;
   --bg-base: #0b0b0d;
   --bg-ambient-1: rgba(255, 118, 20, 0.11);
   --bg-ambient-2: rgba(0, 120, 212, 0.10);
@@ -98,6 +99,42 @@ html:has(#theme-switch:checked) {
   --btn-secondary-hover: rgba(255, 255, 255, 0.12);
   --shadow-mica: 0 20px 54px rgba(0, 0, 0, 0.58), inset 0 1px 0 var(--mica-highlight);
   --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Manual toggle when OS is Dark -> switch to Windows 11 Light */
+@media (prefers-color-scheme: dark) {
+  html:has(#theme-switch:checked) {
+    color-scheme: light;
+    --bg-base: #f3f3f3;
+    --bg-ambient-1: rgba(255, 140, 26, 0.24);
+    --bg-ambient-2: rgba(0, 120, 212, 0.16);
+    --bg-ambient-3: rgba(255, 184, 77, 0.18);
+    --mica-header: rgba(246, 246, 246, 0.78);
+    --mica-surface: rgba(255, 255, 255, 0.68);
+    --mica-surface-strong: rgba(255, 255, 255, 0.86);
+    --mica-card: rgba(255, 255, 255, 0.78);
+    --mica-border: rgba(0, 0, 0, 0.08);
+    --mica-border-strong: rgba(0, 0, 0, 0.14);
+    --mica-highlight: rgba(255, 255, 255, 0.85);
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a4a4a;
+    --text-tertiary: #666666;
+    --accent: #e65c00;
+    --accent-hover: #cc5200;
+    --accent-soft: rgba(255, 106, 0, 0.12);
+    --accent-text: #ffffff;
+    --btn-secondary-bg: rgba(255, 255, 255, 0.76);
+    --btn-secondary-hover: rgba(255, 255, 255, 0.94);
+    --shadow-mica: 0 10px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 var(--mica-highlight);
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+  html:has(#theme-switch:checked) .cinema-card {
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  html:has(#theme-switch:checked) .kc-keys kbd {
+    background: rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+  }
 }
 
 *, *::before, *::after {
@@ -264,6 +301,13 @@ img {
 .theme-icon-moon { display: block; }
 html:has(#theme-switch:checked) .theme-icon-sun { display: block; }
 html:has(#theme-switch:checked) .theme-icon-moon { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  .theme-icon-sun { display: block; }
+  .theme-icon-moon { display: none; }
+  html:has(#theme-switch:checked) .theme-icon-sun { display: none; }
+  html:has(#theme-switch:checked) .theme-icon-moon { display: block; }
+}
 
 /* Pure-CSS mobile navigation */
 .nav-mobile {
@@ -817,6 +861,9 @@ html:not(:has(#theme-switch:checked)) .cinema-stage {
   html:not(:has(#theme-switch:checked)) .cinema-stage {
     background: rgba(8, 8, 10, 0.68);
   }
+  html:has(#theme-switch:checked) .cinema-stage {
+    background: rgba(242, 242, 246, 0.86);
+  }
 }
 
 /* 01: Split Panes Window Mockup */
@@ -1100,14 +1147,17 @@ html:not(:has(#theme-switch:checked)) .cinema-stage {
   align-items: center;
 }
 
+html:has(#theme-switch:checked) .stage-canvas-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+}
+
 @media (prefers-color-scheme: dark) {
   .stage-canvas-dots {
     background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
   }
-}
-
-html:has(#theme-switch:checked) .stage-canvas-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  html:has(#theme-switch:checked) .stage-canvas-dots {
+    background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px);
+  }
 }
 
 .canvas-image-box {
