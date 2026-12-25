@@ -18,6 +18,17 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body oncontextmenu="return false">
+  <!-- Full-screen blurred 4-square folding loading screen (pure CSS, zero JS) -->
+  <div class="page-loader" aria-hidden="true">
+    <div class="fold-cube fold-cube-loader">
+      <span class="fold-sq fold-sq-1"></span>
+      <span class="fold-sq fold-sq-2"></span>
+      <span class="fold-sq fold-sq-4"></span>
+      <span class="fold-sq fold-sq-3"></span>
+    </div>
+    <span class="loader-wordmark">MangoNotepad</span>
+  </div>
+
   <input type="checkbox" id="theme-switch" class="visually-hidden" aria-label="Toggle dark theme" />
   <div class="mica-backdrop" aria-hidden="true"></div>
 

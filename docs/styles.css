@@ -139,6 +139,64 @@ img {
   padding: 0 clamp(16px, 4vw, 40px);
 }
 
+/* ===================== FULL-SCREEN BLURRED LOADING SCREEN (Pure CSS, Zero JS) ===================== */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: rgba(245, 245, 247, 0.76);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  pointer-events: none;
+  animation: loader-dismiss 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.6s forwards;
+}
+
+.loader-wordmark {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  opacity: 0.9;
+}
+
+.fold-cube-loader {
+  --cube-size: 86px;
+  --cube-inset: 2.5px;
+  --cube-radius: 18%;
+  filter: drop-shadow(0 16px 32px rgba(230, 92, 0, 0.28));
+}
+
+.fold-cube-loader .fold-sq::before {
+  animation-duration: 1.7s;
+}
+
+.fold-cube-loader .fold-sq-2::before { animation-delay: 0.16s; }
+.fold-cube-loader .fold-sq-3::before { animation-delay: 0.32s; }
+.fold-cube-loader .fold-sq-4::before { animation-delay: 0.48s; }
+
+@keyframes loader-dismiss {
+  0% {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+  }
+  99% {
+    opacity: 0;
+    visibility: visible;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.03);
+  }
+}
+
 /* ===================== HEADER (Simple & Neat Mica Bar) ===================== */
 .site-header {
   position: sticky;
@@ -1637,6 +1695,9 @@ html:has(#theme-switch:checked) .kc-keys kbd {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .page-loader {
+    display: none;
+  }
   .scroll-up,
   .scroll-down,
   .cinema-card,
