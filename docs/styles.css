@@ -128,9 +128,6 @@ html:has(#theme-switch:checked) {
     --shadow-mica: 0 10px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 var(--mica-highlight);
     --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
   }
-  html:has(#theme-switch:checked) .cinema-card {
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  }
   html:has(#theme-switch:checked) .kc-keys kbd {
     background: rgba(0, 0, 0, 0.05);
     box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
@@ -726,9 +723,7 @@ html:has(#theme-switch:checked) .theme-icon-moon { display: none; }
   border-radius: 22px;
   background:
     radial-gradient(62% 80% at 88% 18%, var(--card-glow, rgba(255, 122, 26, 0.14)), transparent 72%),
-    var(--mica-card);
-  backdrop-filter: blur(28px) saturate(165%);
-  -webkit-backdrop-filter: blur(28px) saturate(165%);
+    #fbfbfc;
   border: 1px solid var(--mica-border-strong);
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.50), inset 0 1px 0 var(--mica-highlight);
   padding: clamp(28px, 4vw, 52px);
@@ -738,17 +733,40 @@ html:has(#theme-switch:checked) .theme-icon-moon { display: none; }
   align-items: center;
   min-height: clamp(380px, 56vh, 470px);
   transform-origin: center top;
-  will-change: transform, opacity;
+  will-change: transform;
   transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cinema-card {
+    background:
+      radial-gradient(62% 80% at 88% 18%, var(--card-glow, rgba(255, 122, 26, 0.14)), transparent 72%),
+      #141417;
+  }
+}
+
+html:has(#theme-switch:checked) .cinema-card {
+  background:
+    radial-gradient(62% 80% at 88% 18%, var(--card-glow, rgba(255, 122, 26, 0.14)), transparent 72%),
+    #141417;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:has(#theme-switch:checked) .cinema-card {
+    background:
+      radial-gradient(62% 80% at 88% 18%, var(--card-glow, rgba(255, 122, 26, 0.14)), transparent 72%),
+      #fbfbfc;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
 }
 
 .cinema-card:hover {
   border-color: rgba(255, 122, 26, 0.34);
 }
 
-/* Native CSS Scroll-Driven Depth Scaling (compositor-only, zero JS) */
+/* Native CSS Scroll-Driven Depth Scaling (compositor-only, zero JS, zero bleed-through) */
 @supports (animation-timeline: view()) {
-  .cinema-card {
+  .cinema-card:not(:last-child) {
     animation: cinema-depth linear both;
     animation-timeline: view();
     animation-range: exit-crossing 0% exit-crossing 100%;
@@ -758,11 +776,9 @@ html:has(#theme-switch:checked) .theme-icon-moon { display: none; }
 @keyframes cinema-depth {
   0% {
     transform: scale(1) translateY(0);
-    opacity: 1;
   }
   100% {
-    transform: scale(0.94) translateY(-10px);
-    opacity: 0.58;
+    transform: scale(0.95) translateY(-10px);
   }
 }
 
@@ -1239,7 +1255,7 @@ html:has(#theme-switch:checked) .stage-canvas-dots {
   width: 108px;
   height: 138px;
   border-radius: 12px;
-  background: var(--mica-card);
+  background: #ffffff;
   border: 1px solid var(--mica-border-strong);
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.40);
   padding: 12px;
@@ -1248,6 +1264,22 @@ html:has(#theme-switch:checked) .stage-canvas-dots {
   gap: 8px;
   transform-origin: center 140%;
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .fan-card {
+    background: #1a1a1f;
+  }
+}
+
+html:has(#theme-switch:checked) .fan-card {
+  background: #1a1a1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:has(#theme-switch:checked) .fan-card {
+    background: #ffffff;
+  }
 }
 
 .fc-1 { transform: rotate(-20deg) translateX(-48px); z-index: 1; }
