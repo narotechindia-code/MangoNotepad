@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="MangoNotepad.App.Controls.RichDocumentEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <!-- Lightweight native gridlines / ruled / dot paper background layer -->
+        <Canvas
+            x:Name="GridOverlayCanvas"
+            IsHitTestVisible="False"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            SizeChanged="OnGridCanvasSizeChanged" />
+
+        <ScrollViewer
+            x:Name="EditorScroller"
+            VerticalScrollBarVisibility="Auto"
+            HorizontalScrollBarVisibility="Auto"
+            Padding="24,14,24,64"
+            ViewChanged="OnScrollerViewChanged">
+            <StackPanel
+                x:Name="BlocksPanel"
+                Spacing="4"
+                HorizontalAlignment="Stretch" />
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="MangoNotepad.App.Controls.FindReplaceBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Border
+        Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1"
+        CornerRadius="8"
+        Padding="8,6"
+        Margin="0,4,12,0"
+        MinWidth="380"
+        MaxWidth="480"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Top">
+        <Border.Shadow>
+            <ThemeShadow />
+        </Border.Shadow>
+        <StackPanel Spacing="6">
+            <!-- Find row -->
+            <Grid ColumnSpacing="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <ToggleButton
+                    x:Name="ExpandReplaceToggle"
+                    Grid.Column="0"
+                    Width="28"
+                    Height="28"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="Toggle Replace (Ctrl+H)"
+                    Click="OnExpandReplaceClick">
+                    <FontIcon x:Name="ExpandIcon" Glyph="&#xE76C;" FontSize="11" />
+                </ToggleButton>
+
+                <TextBox
+                    x:Name="FindBox"
+                    Grid.Column="1"
+                    PlaceholderText="Find"
+                    Height="30"
+                    Padding="8,4"
+                    FontSize="13"
+                    KeyDown="OnFindBoxKeyDown"
+                    TextChanged="OnFindTextChanged" />
+
+                <Button
+                    Grid.Column="2"
+                    Width="28"
+                    Height="28"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="Find previous (Shift+F3)"
+                    Click="OnFindPreviousClick">
+                    <FontIcon Glyph="&#xE70E;" FontSize="11" />
+                </Button>
+
+                <Button
+                    Grid.Column="3"
+                    Width="28"
+                    Height="28"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="Find next (F3)"
+                    Click="OnFindNextClick">
+                    <FontIcon Glyph="&#xE70D;" FontSize="11" />
+                </Button>
+
+                <DropDownButton
+                    Grid.Column="4"
+                    Width="32"
+                    Height="28"
+                    Padding="2,0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="Search options">
+                    <FontIcon Glyph="&#xE713;" FontSize="12" />
+                    <DropDownButton.Flyout>
+                        <Flyout Placement="BottomEdgeAlignedRight">
+                            <StackPanel Spacing="6" Padding="4">
+                                <CheckBox x:Name="MatchCaseCheck" Content="Match case" IsChecked="False" />
+                                <CheckBox x:Name="WrapAroundCheck" Content="Wrap around" IsChecked="True" />
+                                <CheckBox x:Name="WholeWordCheck" Content="Whole word" IsChecked="False" />
+                            </StackPanel>
+                        </Flyout>
+                    </DropDownButton.Flyout>
+                </DropDownButton>
+
+                <Button
+                    Grid.Column="5"
+                    Width="28"
+                    Height="28"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="Close (Esc)"
+                    Click="OnCloseClick">
+                    <FontIcon Glyph="&#xE711;" FontSize="11" />
+                </Button>
+            </Grid>
+
+            <!-- Replace row -->
+            <Grid x:Name="ReplaceRow" ColumnSpacing="4" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="28" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox
+                    x:Name="ReplaceBox"
+                    Grid.Column="1"
+                    PlaceholderText="Replace"
+                    Height="30"
+                    Padding="8,4"
+                    FontSize="13"
+                    KeyDown="OnReplaceBoxKeyDown" />
+
+                <Button
+                    Grid.Column="2"
+                    Content="Replace"
+                    Height="30"
+                    Padding="10,0"
+                    FontSize="12"
+                    Click="OnReplaceClick" />
+
+                <Button
+                    Grid.Column="3"
+                    Content="Replace all"
+                    Height="30"
+                    Padding="10,0"
+                    FontSize="12"
+                    Click="OnReplaceAllClick" />
+            </Grid>
+
+            <!-- Status message -->
+            <TextBlock
+                x:Name="StatusText"
+                FontSize="11"
+                Margin="32,0,0,0"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Visibility="Collapsed" />
+        </StackPanel>
+    </Border>
+</UserControl>

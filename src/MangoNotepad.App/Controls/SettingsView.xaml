@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="MangoNotepad.App.Controls.SettingsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Centered header matching Windows 11 Settings -->
+        <Grid Grid.Row="0" Padding="24,14,24,10">
+            <Grid MaxWidth="760" HorizontalAlignment="Stretch" ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    Grid.Column="0"
+                    Width="34"
+                    Height="34"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="Back to editor (Esc)"
+                    Click="OnBackClick">
+                    <FontIcon Glyph="&#xE72B;" FontSize="14" />
+                </Button>
+                <TextBlock
+                    Grid.Column="1"
+                    Text="Settings"
+                    FontSize="24"
+                    FontWeight="SemiBold"
+                    VerticalAlignment="Center" />
+            </Grid>
+        </Grid>
+
+        <!-- Centered content column -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Center" Padding="24,6,24,40">
+            <Grid MaxWidth="760" HorizontalAlignment="Stretch">
+                <StackPanel Spacing="18" HorizontalAlignment="Stretch">
+
+                <!-- APPEARANCE -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Appearance" FontSize="13" FontWeight="SemiBold" />
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16,12">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="App theme" FontSize="14" />
+                                <TextBlock Text="Select which app theme to display" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                            <ComboBox x:Name="ThemeCombo" Grid.Column="1" MinWidth="176" SelectionChanged="OnThemeChanged">
+                                <ComboBoxItem Content="Use system setting" Tag="System" />
+                                <ComboBoxItem Content="Light" Tag="Light" />
+                                <ComboBoxItem Content="Dark" Tag="Dark" />
+                            </ComboBox>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!-- EDITOR -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Editor" FontSize="13" FontWeight="SemiBold" />
+
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16,12">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Font family &amp; size" FontSize="14" />
+                                <TextBlock Text="Default font for MangoNotepad documents" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                                <ComboBox x:Name="FontFamilyCombo" MinWidth="176" SelectionChanged="OnEditorSettingChanged">
+                                    <ComboBoxItem Content="Segoe UI Variable Text" />
+                                    <ComboBoxItem Content="Cascadia Mono" />
+                                    <ComboBoxItem Content="Consolas" />
+                                    <ComboBoxItem Content="Lucida Console" />
+                                    <ComboBoxItem Content="Courier New" />
+                                </ComboBox>
+                                <NumberBox x:Name="FontSizeBox" Minimum="8" Maximum="48" SmallChange="1" SpinButtonPlacementMode="Compact" Width="88" ValueChanged="OnFontSizeChanged" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16,10">
+                        <StackPanel Spacing="10">
+                            <ToggleSwitch x:Name="WordWrapToggle" Header="Word wrap by default" OnContent="On" OffContent="Off" Toggled="OnEditorToggleChanged" />
+                            <ToggleSwitch x:Name="AutoSaveToggle" Header="Automatic local save &amp; crash recovery" OnContent="On" OffContent="Off" Toggled="OnEditorToggleChanged" />
+                            <ToggleSwitch x:Name="SpellCheckToggle" Header="Spell check" OnContent="On" OffContent="Off" Toggled="OnEditorToggleChanged" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16,12">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Default zoom" FontSize="14" />
+                                <TextBlock Text="Applied when opening new tabs" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                            <NumberBox x:Name="DefaultZoomBox" Grid.Column="1" Minimum="50" Maximum="400" SmallChange="10" SpinButtonPlacementMode="Compact" Width="100" ValueChanged="OnDefaultZoomChanged" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!-- TABS & SESSION -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Tabs" FontSize="13" FontWeight="SemiBold" />
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16,10">
+                        <StackPanel Spacing="10">
+                            <ToggleSwitch x:Name="RestoreSessionToggle" Header="Open content from previous session" OnContent="On" OffContent="Off" Toggled="OnTabToggleChanged" />
+                            <ToggleSwitch x:Name="ConfirmCloseToggle" Header="Prompt before closing unsaved tabs" OnContent="On" OffContent="Off" Toggled="OnTabToggleChanged" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- NAROSPACE ACCOUNT & CLOUD SYNC -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="NaroSpace Account &amp; Cloud Sync" FontSize="13" FontWeight="SemiBold" />
+
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16,14">
+                        <StackPanel Spacing="12">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="2">
+                                    <TextBlock x:Name="AccountStatusTitle" Text="Not connected to NaroSpace" FontSize="14" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="AccountStatusSub" Text="Sign in securely in your browser using OAuth 2.0 + PKCE (SHA-256)." FontSize="12" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock x:Name="LinkFingerprintText" FontSize="11" FontFamily="Cascadia Mono, Consolas" Foreground="{ThemeResource TextFillColorTertiaryBrush}" Visibility="Collapsed" />
+                                </StackPanel>
+                                <Button x:Name="DisconnectButton" Grid.Column="1" Content="Disconnect" Visibility="Collapsed" Click="OnDisconnectClick" />
+                            </Grid>
+
+                            <!-- Primary Browser OAuth 2.0 + PKCE (SHA-256) Sign-In -->
+                            <StackPanel x:Name="SignInPanel" Spacing="10">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button x:Name="BrowserSignInButton" Style="{ThemeResource AccentButtonStyle}" Click="OnBrowserSignInClick">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <FontIcon Glyph="&#xE774;" FontSize="13" />
+                                            <TextBlock Text="Sign in with NaroSpace (Browser)" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="CancelBrowserSignInButton" Content="Cancel" Visibility="Collapsed" Click="OnCancelBrowserSignInClick" />
+                                </StackPanel>
+                                <TextBlock
+                                    Text="Opens space.narotech.in in your default browser, uses PKCE (SHA-256) + CSRF state check + loopback callback (127.0.0.1:43821), and stores tokens encrypted with Windows PasswordVault / DPAPI."
+                                    FontSize="11.5"
+                                    TextWrapping="Wrap"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                                <Expander Header="Alternative: Password or Email OTP sign-in" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                    <StackPanel Spacing="8" Padding="0,4">
+                                        <TextBox x:Name="IdentifierBox" PlaceholderText="Email or username" MaxWidth="360" HorizontalAlignment="Left" />
+                                        <PasswordBox x:Name="PasswordBox" PlaceholderText="Password" MaxWidth="360" HorizontalAlignment="Left" />
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <Button x:Name="SignInButton" Content="Sign in" Click="OnSignInClick" />
+                                            <Button x:Name="SendOtpButton" Content="Send email OTP" Click="OnSendOtpClick" />
+                                        </StackPanel>
+                                        <StackPanel x:Name="OtpPanel" Orientation="Horizontal" Spacing="8" Visibility="Collapsed">
+                                            <TextBox x:Name="OtpCodeBox" PlaceholderText="6-digit OTP" Width="150" />
+                                            <Button Content="Verify OTP" Style="{ThemeResource AccentButtonStyle}" Click="OnVerifyOtpClick" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Expander>
+                            </StackPanel>
+
+                            <InfoBar
+                                x:Name="ApiStatusBar"
+                                IsOpen="False"
+                                IsClosable="True"
+                                Severity="Informational" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- AUTO-SYNC TO CLOUD TOGGLE + FREQUENCY + BACKUP -->
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16,14">
+                        <StackPanel Spacing="12">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Auto-sync to cloud" FontSize="14" FontWeight="SemiBold" />
+                                    <TextBlock Text="Automatically sync saved documents to NaroSpace in the background" FontSize="12" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                                <ToggleSwitch x:Name="AutoCloudSyncToggle" Grid.Column="1" OnContent="On" OffContent="Off" MinWidth="0" Toggled="OnAutoCloudSyncToggled" />
+                            </Grid>
+
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Sync frequency" FontSize="13.5" VerticalAlignment="Center" />
+                                <ComboBox x:Name="SyncFrequencyCombo" Grid.Column="1" MinWidth="150" SelectionChanged="OnSyncFrequencyChanged">
+                                    <ComboBoxItem Content="Every 5 minutes" Tag="5" />
+                                    <ComboBoxItem Content="Every 15 minutes" Tag="15" />
+                                    <ComboBoxItem Content="Every 30 minutes" Tag="30" />
+                                    <ComboBoxItem Content="Every hour" Tag="60" />
+                                </ComboBox>
+                            </Grid>
+
+                            <TextBlock x:Name="LastBackupText" Text="Last backup: Never" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <ProgressBar x:Name="BackupProgress" Minimum="0" Maximum="1" Value="0" Visibility="Collapsed" />
+
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="Sync now" Style="{ThemeResource AccentButtonStyle}" Click="OnSyncNowClick" />
+                                <Button Content="Create local snapshot (.mnbak)" Click="OnBackupNowClick" />
+                                <Button Content="Restore snapshot…" Click="OnRestoreBackupClick" />
+                                <Button Content="Check API" Click="OnCheckApiHealthClick" />
+                            </StackPanel>
+
+                            <InfoBar
+                                Title="Cloud storage endpoint status"
+                                IsOpen="True"
+                                IsClosable="False"
+                                Severity="Informational"
+                                Message="NaroSpace authentication &amp; OAuth 2.0 PKCE (S256) use the live production endpoints. Document cloud upload waits for /api/v1/backup/* to be deployed server-side — local .mnbak snapshots work offline right now." />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- ABOUT -->
+                <StackPanel Spacing="6">
+                    <TextBlock Text="About MangoNotepad" FontSize="13" FontWeight="SemiBold" />
+                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="16,14">
+                        <StackPanel Spacing="6">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Image Source="ms-appx:///Assets/Square44x44Logo.png" Width="32" Height="32" />
+                                <StackPanel>
+                                    <TextBlock x:Name="AboutVersionText" Text="MangoNotepad 26.12.25" FontSize="15" FontWeight="SemiBold" />
+                                    <TextBlock Text="NaroTech Studio — Native Windows 11 Notepad" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                            </StackPanel>
+                            <TextBlock x:Name="EditionInfoText" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            <TextBlock x:Name="DataPathText" FontSize="11.5" FontFamily="Cascadia Mono, Consolas" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                            <ProgressBar x:Name="UpdateProgress" Minimum="0" Maximum="1" Value="0" Visibility="Collapsed" Margin="0,4,0,0" />
+                            <InfoBar x:Name="UpdateStatusBar" IsOpen="False" IsClosable="True" Severity="Informational" />
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                                <Button x:Name="CheckUpdatesButton" Content="Check for updates" Style="{ThemeResource AccentButtonStyle}" Click="OnCheckUpdatesClick" />
+                                <Button x:Name="InstallUpdateButton" Content="Download &amp; install update" Visibility="Collapsed" Click="OnInstallUpdateClick" />
+                                <Button Content="Verify database integrity" Click="OnVerifyDbClick" />
+                                <Button Content="Keyboard shortcuts" Click="OnShowShortcutsClick" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

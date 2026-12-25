@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="MangoNotepad.App.Controls.GoToLineDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Go to line"
+    PrimaryButtonText="Go to"
+    CloseButtonText="Cancel"
+    DefaultButton="Primary">
+
+    <StackPanel Spacing="8" MinWidth="280">
+        <TextBlock x:Name="HintText" Text="Line number:" FontSize="13" />
+        <NumberBox
+            x:Name="LineNumberBox"
+            Minimum="1"
+            SmallChange="1"
+            SpinButtonPlacementMode="Compact"
+            PlaceholderText="Enter line number" />
+    </StackPanel>
+</ContentDialog>

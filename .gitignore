@@ -1,0 +1,32 @@
+# Build outputs & binaries
+**/bin/
+**/obj/
+Release/
+dist/
+
+# Secrets, certificates, local data & AI logs
+*.pfx
+*.cer
+*.key
+*.jks
+*.keystore
+*.db
+*.db-wal
+*.db-shm
+vault.dat
+*.vault
+.env
+.env.*
+!.env.example
+.claude/sessions/
+.codex/sessions/
+
+# IDE & OS clutter
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+*.tmp
+*.log

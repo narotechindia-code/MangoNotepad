@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="MangoNotepad.App.Views.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:MangoNotepad.App.Controls"
+    Title="MangoNotepad">
+
+    <Grid
+        x:Name="RootGrid"
+        AllowDrop="True"
+        DragOver="OnRootDragOver"
+        Drop="OnRootDrop"
+        PreviewKeyDown="OnRootPreviewKeyDown">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />  <!-- Row 0: Native Title Bar + Logo | Pin + TabView -->
+            <RowDefinition Height="Auto" />  <!-- Row 1: Compact MenuBar + Theme/Split/Settings -->
+            <RowDefinition Height="Auto" />  <!-- Row 2: Feature-rich Uniform Editorial Toolbar -->
+            <RowDefinition Height="*" />     <!-- Row 3: Up to 3 Split Panes + Overlays -->
+            <RowDefinition Height="Auto" />  <!-- Row 4: Status Bar -->
+        </Grid.RowDefinitions>
+
+        <!-- Hidden print layout surface -->
+        <Canvas x:Name="PrintCanvas" Opacity="0" IsHitTestVisible="False" />
+
+        <!-- ROW 0: Native Windows 11 Notepad Title Bar + Logo | Pin + Integrated TabView -->
+        <TabView
+            x:Name="DocumentTabs"
+            Grid.Row="0"
+            CanReorderTabs="True"
+            CanDragTabs="True"
+            IsAddTabButtonVisible="True"
+            TabWidthMode="SizeToContent"
+            VerticalAlignment="Top"
+            Background="Transparent"
+            AddTabButtonClick="OnAddTabButtonClick"
+            TabCloseRequested="OnTabCloseRequested"
+            SelectionChanged="OnTabSelectionChanged"
+            TabItemsChanged="OnTabItemsChanged"
+            TabDragStarting="OnTabDragStarting">
+            <TabView.TabStripHeader>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Height="40" Padding="10,0,6,0" Spacing="6">
+                    <Image
+                        Source="ms-appx:///Assets/Square44x44Logo.targetsize-24_altform-unplated.png"
+                        Width="18"
+                        Height="18"
+                        VerticalAlignment="Center" />
+                    <!-- Subtle vertical separator between Logo and Pinned Notepads button -->
+                    <Border
+                        Width="1"
+                        Height="16"
+                        VerticalAlignment="Center"
+                        Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                    <Button
+                        x:Name="PinnedNotesButton"
+                        Width="28"
+                        Height="28"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        CornerRadius="4"
+                        ToolTipService.ToolTip="Pinned notepads"
+                        Click="OnPinnedNotesButtonClick">
+                        <FontIcon Glyph="&#xE718;" FontSize="13" />
+                        <Button.Flyout>
+                            <Flyout x:Name="PinnedNotesFlyout" Placement="BottomEdgeAlignedLeft">
+                                <StackPanel x:Name="PinnedNotesListPanel" Spacing="4" MinWidth="240" MaxWidth="340" Padding="2" />
+                            </Flyout>
+                        </Button.Flyout>
+                    </Button>
+                </StackPanel>
+            </TabView.TabStripHeader>
+            <TabView.TabStripFooter>
+                <Grid x:Name="TitleBarDragRegion" Background="Transparent" MinWidth="120" Height="40" />
+            </TabView.TabStripFooter>
+        </TabView>
+
+        <!-- ROW 1: Compact Native Menu Bar + Right-Side Split / Theme / Settings -->
+        <Grid
+            x:Name="MenuBarRow"
+            Grid.Row="1"
+            Background="{ThemeResource LayerFillColorDefaultBrush}"
+            Height="34"
+            Padding="4,0,8,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <MenuBar x:Name="MainMenuBar" Grid.Column="0" VerticalAlignment="Center">
+                <MenuBarItem Title="File">
+                    <MenuFlyoutItem Text="New tab" Click="OnNewTabClick" KeyboardAcceleratorTextOverride="Ctrl+T">
+                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE710;" /></MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                    <MenuFlyoutItem Text="New window" Click="OnNewWindowClick" KeyboardAcceleratorTextOverride="Ctrl+Shift+N">
+                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8A7;" /></MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                    <MenuFlyoutItem Text="Open…" Click="OnOpenClick" KeyboardAcceleratorTextOverride="Ctrl+O">
+                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8E5;" /></MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                    <MenuFlyoutSubItem x:Name="RecentFilesSubMenu" Text="Recent" Icon="Clock" />
+                    <MenuFlyoutItem Text="Reopen closed tab" Click="OnReopenClosedTabClick" KeyboardAcceleratorTextOverride="Ctrl+Shift+T" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Save" Click="OnSaveClick" KeyboardAcceleratorTextOverride="Ctrl+S">
+                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE74E;" /></MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                    <MenuFlyoutItem Text="Save as… (.mnote / .docx / .pdf / .md / .txt)" Click="OnSaveAsClick" KeyboardAcceleratorTextOverride="Ctrl+Shift+S" />
+                    <MenuFlyoutSubItem Text="Export">
+                        <MenuFlyoutItem Text="Export as Word (.docx)…" Click="OnExportDocxClick" />
+                        <MenuFlyoutItem Text="Export as PDF (.pdf)…" Click="OnExportPdfClick" />
+                        <MenuFlyoutItem Text="Export as Markdown (.md)…" Click="OnExportMdClick" />
+                    </MenuFlyoutSubItem>
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Print…" Click="OnPrintClick" KeyboardAcceleratorTextOverride="Ctrl+P">
+                        <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE749;" /></MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                    <MenuFlyoutItem Text="Properties" Click="OnPropertiesClick" KeyboardAcceleratorTextOverride="Alt+Enter" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Close tab" Click="OnCloseCurrentTabClick" KeyboardAcceleratorTextOverride="Ctrl+W" />
+                    <MenuFlyoutItem Text="Exit" Click="OnExitClick" KeyboardAcceleratorTextOverride="Alt+F4" />
+                </MenuBarItem>
+
+                <MenuBarItem Title="Edit">
+                    <MenuFlyoutItem Text="Undo" Click="OnUndoClick" KeyboardAcceleratorTextOverride="Ctrl+Z" />
+                    <MenuFlyoutItem Text="Redo" Click="OnRedoClick" KeyboardAcceleratorTextOverride="Ctrl+Y" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Cut" Click="OnCutClick" KeyboardAcceleratorTextOverride="Ctrl+X" />
+                    <MenuFlyoutItem Text="Copy" Click="OnCopyClick" KeyboardAcceleratorTextOverride="Ctrl+C" />
+                    <MenuFlyoutItem Text="Paste" Click="OnPasteClick" KeyboardAcceleratorTextOverride="Ctrl+V" />
+                    <MenuFlyoutItem Text="Delete selected" Click="OnDeleteSelectedClick" KeyboardAcceleratorTextOverride="Delete" />
+                    <MenuFlyoutItem Text="Duplicate block" Click="OnDuplicateBlockClick" KeyboardAcceleratorTextOverride="Ctrl+D" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Find" Click="OnFindClick" KeyboardAcceleratorTextOverride="Ctrl+F" />
+                    <MenuFlyoutItem Text="Find next" Click="OnFindNextMenuClick" KeyboardAcceleratorTextOverride="F3" />
+                    <MenuFlyoutItem Text="Find previous" Click="OnFindPrevMenuClick" KeyboardAcceleratorTextOverride="Shift+F3" />
+                    <MenuFlyoutItem Text="Replace" Click="OnReplaceClick" KeyboardAcceleratorTextOverride="Ctrl+H" />
+                    <MenuFlyoutItem Text="Go to line…" Click="OnGoToLineClick" KeyboardAcceleratorTextOverride="Ctrl+G" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Select all" Click="OnSelectAllClick" KeyboardAcceleratorTextOverride="Ctrl+A" />
+                    <MenuFlyoutItem Text="Time/Date" Click="OnInsertTimeDateClick" KeyboardAcceleratorTextOverride="F5" />
+                </MenuBarItem>
+
+                <MenuBarItem Title="View">
+                    <MenuFlyoutSubItem Text="Zoom">
+                        <MenuFlyoutItem Text="Zoom in" Click="OnZoomInClick" KeyboardAcceleratorTextOverride="Ctrl+Plus" />
+                        <MenuFlyoutItem Text="Zoom out" Click="OnZoomOutClick" KeyboardAcceleratorTextOverride="Ctrl+Minus" />
+                        <MenuFlyoutItem Text="Reset zoom (100%)" Click="OnResetZoomClick" KeyboardAcceleratorTextOverride="Ctrl+0" />
+                    </MenuFlyoutSubItem>
+                    <MenuFlyoutSubItem Text="Gridlines">
+                        <MenuFlyoutItem Text="None" Click="OnGridNoneClick" />
+                        <MenuFlyoutItem Text="Square grid" Click="OnGridSquareClick" />
+                        <MenuFlyoutItem Text="Ruled lines" Click="OnGridRuledClick" />
+                        <MenuFlyoutItem Text="Dot grid" Click="OnGridDotsClick" />
+                    </MenuFlyoutSubItem>
+                    <MenuFlyoutSubItem Text="Split view">
+                        <MenuFlyoutItem Text="Split pane right (up to 3)" Click="OnAddSplitPaneClick" KeyboardAcceleratorTextOverride="Ctrl+Shift+\" />
+                        <MenuFlyoutItem Text="Close active split pane" Click="OnCloseActiveSplitPaneClick" />
+                    </MenuFlyoutSubItem>
+                    <ToggleMenuFlyoutItem x:Name="StatusBarMenuToggle" Text="Status bar" IsChecked="True" Click="OnToggleStatusBarClick" />
+                    <ToggleMenuFlyoutItem x:Name="WordWrapMenuToggle" Text="Word wrap" IsChecked="True" Click="OnToggleWordWrapClick" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Full screen" Click="OnToggleFullScreenClick" KeyboardAcceleratorTextOverride="F11" />
+                    <MenuFlyoutSubItem Text="Theme">
+                        <MenuFlyoutItem Text="Use system setting" Click="OnThemeSystemClick" />
+                        <MenuFlyoutItem Text="Light" Click="OnThemeLightClick" />
+                        <MenuFlyoutItem Text="Dark" Click="OnThemeDarkClick" />
+                    </MenuFlyoutSubItem>
+                </MenuBarItem>
+
+                <MenuBarItem Title="Format">
+                    <MenuFlyoutItem Text="Bold" Click="OnBoldClick" KeyboardAcceleratorTextOverride="Ctrl+B" />
+                    <MenuFlyoutItem Text="Italic" Click="OnItalicClick" KeyboardAcceleratorTextOverride="Ctrl+I" />
+                    <MenuFlyoutItem Text="Underline" Click="OnUnderlineClick" KeyboardAcceleratorTextOverride="Ctrl+U" />
+                    <MenuFlyoutItem Text="Strikethrough" Click="OnStrikethroughClick" KeyboardAcceleratorTextOverride="Ctrl+Shift+X" />
+                    <MenuFlyoutItem Text="Clear formatting" Click="OnClearFormattingClick" KeyboardAcceleratorTextOverride="Ctrl+\" />
+                    <MenuFlyoutItem Text="Format painter (text &amp; tables)" Click="OnFormatPainterClick" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutSubItem Text="Text styles">
+                        <MenuFlyoutItem Text="Normal text" Click="OnParagraphClick" />
+                        <MenuFlyoutItem Text="Title" Click="OnTitleClick" />
+                        <MenuFlyoutItem Text="Subtitle" Click="OnSubtitleClick" />
+                        <MenuFlyoutItem Text="Heading 1" Click="OnHeading1Click" />
+                        <MenuFlyoutItem Text="Heading 2" Click="OnHeading2Click" />
+                        <MenuFlyoutItem Text="Heading 3" Click="OnHeading3Click" />
+                    </MenuFlyoutSubItem>
+                    <MenuFlyoutSubItem Text="Alignment">
+                        <MenuFlyoutItem Text="Align left" Click="OnAlignLeftClick" KeyboardAcceleratorTextOverride="Ctrl+L" />
+                        <MenuFlyoutItem Text="Align center" Click="OnAlignCenterClick" KeyboardAcceleratorTextOverride="Ctrl+E" />
+                        <MenuFlyoutItem Text="Align right" Click="OnAlignRightClick" KeyboardAcceleratorTextOverride="Ctrl+R" />
+                        <MenuFlyoutItem Text="Justify" Click="OnAlignJustifyClick" />
+                    </MenuFlyoutSubItem>
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Bulleted list" Click="OnBulletListClick" />
+                    <MenuFlyoutItem Text="Numbered list" Click="OnNumberedListClick" />
+                    <MenuFlyoutItem Text="Checklist" Click="OnChecklistClick" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="Insert table" Click="OnInsertTableClick" />
+                    <MenuFlyoutItem Text="Insert image…" Click="OnInsertImageClick" />
+                    <MenuFlyoutItem Text="Paste image from clipboard" Click="OnPasteImageClick" />
+                    <MenuFlyoutSubItem Text="Insert shape">
+                        <MenuFlyoutItem Text="Rectangle" Click="OnInsertRectClick" />
+                        <MenuFlyoutItem Text="Rounded rectangle" Click="OnInsertRoundRectClick" />
+                        <MenuFlyoutItem Text="Circle / Oval" Click="OnInsertEllipseClick" />
+                        <MenuFlyoutItem Text="Triangle" Click="OnInsertTriangleClick" />
+                        <MenuFlyoutItem Text="Diamond" Click="OnInsertDiamondClick" />
+                        <MenuFlyoutItem Text="Arrow" Click="OnInsertArrowClick" />
+                        <MenuFlyoutItem Text="Star" Click="OnInsertStarClick" />
+                        <MenuFlyoutItem Text="Line" Click="OnInsertLineShapeClick" />
+                    </MenuFlyoutSubItem>
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutSubItem Text="Dividers &amp; Breaks">
+                        <MenuFlyoutItem Text="Divider — Solid line" Click="OnDividerSolidClick" />
+                        <MenuFlyoutItem Text="Divider — Dashed line" Click="OnDividerDashedClick" />
+                        <MenuFlyoutItem Text="Divider — Dotted line" Click="OnDividerDottedClick" />
+                        <MenuFlyoutItem Text="Divider — Double line" Click="OnDividerDoubleClick" />
+                        <MenuFlyoutItem Text="Divider — Mango accent" Click="OnDividerAccentClick" />
+                        <MenuFlyoutItem Text="Page break" Click="OnPageBreakClick" KeyboardAcceleratorTextOverride="Ctrl+Enter" />
+                        <MenuFlyoutItem Text="Vertical spacer" Click="OnSpacerClick" />
+                    </MenuFlyoutSubItem>
+                    <MenuFlyoutSubItem Text="Callout &amp; Blocks">
+                        <MenuFlyoutItem Text="Info callout" Click="OnCalloutInfoClick" />
+                        <MenuFlyoutItem Text="Tip callout" Click="OnCalloutTipClick" />
+                        <MenuFlyoutItem Text="Warning callout" Click="OnCalloutWarnClick" />
+                        <MenuFlyoutItem Text="Important callout" Click="OnCalloutImportantClick" />
+                        <MenuFlyoutItem Text="Blockquote" Click="OnQuoteClick" />
+                        <MenuFlyoutItem Text="Code block" Click="OnCodeBlockClick" />
+                    </MenuFlyoutSubItem>
+                </MenuBarItem>
+
+                <MenuBarItem Title="Help">
+                    <MenuFlyoutItem Text="Keyboard shortcuts" Click="OnShowShortcutsClick" />
+                    <MenuFlyoutItem Text="About MangoNotepad" Click="OnAboutClick" />
+                </MenuBarItem>
+            </MenuBar>
+
+            <!-- Right-side compact controls: Split | Theme Toggle | Settings (NO duplicate ? icon!) -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                <Button
+                    x:Name="SplitViewButton"
+                    Style="{StaticResource CompactMenuButtonStyle}"
+                    ToolTipService.ToolTip="Split view side-by-side (up to 3 panes)"
+                    Click="OnAddSplitPaneClick">
+                    <FontIcon Glyph="&#xF0E2;" FontSize="14" />
+                </Button>
+
+                <Button
+                    x:Name="ThemeToggleButton"
+                    Style="{StaticResource CompactMenuButtonStyle}"
+                    ToolTipService.ToolTip="Switch light / dark theme"
+                    Click="OnQuickThemeToggleClick">
+                    <FontIcon x:Name="ThemeToggleIcon" Glyph="&#xE708;" FontSize="15" />
+                </Button>
+
+                <Button
+                    Style="{StaticResource CompactMenuButtonStyle}"
+                    ToolTipService.ToolTip="Settings"
+                    Click="OnSettingsClick">
+                    <FontIcon Glyph="&#xE713;" FontSize="15" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- ROW 2: Feature-Rich Uniform Editorial Toolbar (Canva + MS Word inspired) -->
+        <Border
+            Grid.Row="2"
+            Background="{ThemeResource LayerFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+            BorderThickness="0,1,0,1"
+            Padding="8,4">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
+                    <!-- Undo / Redo / Format Painter -->
+                    <Button Style="{StaticResource CompactMenuButtonStyle}" ToolTipService.ToolTip="Undo (Ctrl+Z)" Click="OnUndoClick">
+                        <FontIcon Glyph="&#xE7A7;" FontSize="15" />
+                    </Button>
+                    <Button Style="{StaticResource CompactMenuButtonStyle}" ToolTipService.ToolTip="Redo (Ctrl+Y)" Click="OnRedoClick">
+                        <FontIcon Glyph="&#xE7A6;" FontSize="15" />
+                    </Button>
+                    <ToggleButton x:Name="FormatPainterToggle" Style="{StaticResource FormatToggleButtonStyle}" ToolTipService.ToolTip="Format painter (copy style of text or table)" Click="OnFormatPainterClick">
+                        <FontIcon Glyph="&#xE790;" FontSize="15" />
+                    </ToggleButton>
+
+                    <AppBarSeparator Margin="3,6" />
+
+                    <!-- Style Dropdown -->
+                    <DropDownButton Style="{StaticResource ToolbarDropDownStyle}" Content="Style" ToolTipService.ToolTip="Paragraph &amp; heading style">
+                        <DropDownButton.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem Text="Normal text" Click="OnParagraphClick" />
+                                <MenuFlyoutItem Text="Title" Click="OnTitleClick" />
+                                <MenuFlyoutItem Text="Subtitle" Click="OnSubtitleClick" />
+                                <MenuFlyoutItem Text="Heading 1" Click="OnHeading1Click" />
+                                <MenuFlyoutItem Text="Heading 2" Click="OnHeading2Click" />
+                                <MenuFlyoutItem Text="Heading 3" Click="OnHeading3Click" />
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
+
+                    <!-- Top Font Family Picker -->
+                    <ComboBox
+                        x:Name="FontFamilyPicker"
+                        Width="154"
+                        Height="32"
+                        FontSize="12.5"
+                        VerticalAlignment="Center"
+                        ToolTipService.ToolTip="Font family"
+                        SelectionChanged="OnToolbarFontFamilyChanged">
+                        <ComboBoxItem Content="Segoe UI Variable Text" />
+                        <ComboBoxItem Content="Cascadia Mono" />
+                        <ComboBoxItem Content="Consolas" />
+                        <ComboBoxItem Content="Calibri" />
+                        <ComboBoxItem Content="Arial" />
+                        <ComboBoxItem Content="Georgia" />
+                        <ComboBoxItem Content="Times New Roman" />
+                        <ComboBoxItem Content="Verdana" />
+                        <ComboBoxItem Content="Trebuchet MS" />
+                        <ComboBoxItem Content="Courier New" />
+                    </ComboBox>
+
+                    <!-- Top Font Size Picker -->
+                    <ComboBox
+                        x:Name="FontSizePicker"
+                        Width="64"
+                        Height="32"
+                        FontSize="12.5"
+                        VerticalAlignment="Center"
+                        ToolTipService.ToolTip="Font size"
+                        SelectionChanged="OnToolbarFontSizeChanged">
+                        <ComboBoxItem Content="10" />
+                        <ComboBoxItem Content="11" />
+                        <ComboBoxItem Content="12" />
+                        <ComboBoxItem Content="14" />
+                        <ComboBoxItem Content="16" />
+                        <ComboBoxItem Content="18" />
+                        <ComboBoxItem Content="20" />
+                        <ComboBoxItem Content="24" />
+                        <ComboBoxItem Content="28" />
+                        <ComboBoxItem Content="32" />
+                        <ComboBoxItem Content="36" />
+                        <ComboBoxItem Content="48" />
+                    </ComboBox>
+
+                    <AppBarSeparator Margin="3,6" />
+
+                    <!-- Text Emphasis -->
+                    <ToggleButton x:Name="BoldToggle" Style="{StaticResource FormatToggleButtonStyle}" ToolTipService.ToolTip="Bold (Ctrl+B)" Click="OnBoldClick">
+                        <TextBlock Text="B" FontWeight="Bold" FontSize="15" />
+                    </ToggleButton>
+                    <ToggleButton x:Name="ItalicToggle" Style="{StaticResource FormatToggleButtonStyle}" ToolTipService.ToolTip="Italic (Ctrl+I)" Click="OnItalicClick">
+                        <TextBlock Text="I" FontStyle="Italic" FontSize="15" FontFamily="Georgia" />
+                    </ToggleButton>
+                    <ToggleButton x:Name="UnderlineToggle" Style="{StaticResource FormatToggleButtonStyle}" ToolTipService.ToolTip="Underline (Ctrl+U)" Click="OnUnderlineClick">
+                        <TextBlock Text="U" TextDecorations="Underline" FontSize="15" />
+                    </ToggleButton>
+                    <ToggleButton x:Name="StrikeToggle" Style="{StaticResource FormatToggleButtonStyle}" ToolTipService.ToolTip="Strikethrough (Ctrl+Shift+X)" Click="OnStrikethroughClick">
+                        <TextBlock Text="S" TextDecorations="Strikethrough" FontSize="15" />
+                    </ToggleButton>
+
+                    <!-- Text Color / Highlight / Clear -->
+                    <Button x:Name="TextColorButton" Style="{StaticResource CompactMenuButtonStyle}" ToolTipService.ToolTip="Text color">
+                        <FontIcon Glyph="&#xE8D3;" FontSize="15" />
+                    </Button>
+                    <Button x:Name="HighlightColorButton" Style="{StaticResource CompactMenuButtonStyle}" ToolTipService.ToolTip="Highlight color">
+                        <FontIcon Glyph="&#xE7E6;" FontSize="15" />
+                    </Button>
+                    <Button Style="{StaticResource CompactMenuButtonStyle}" ToolTipService.ToolTip="Clear formatting (Ctrl+\)" Click="OnClearFormattingClick">
+                        <FontIcon Glyph="&#xE894;" FontSize="15" />
+                    </Button>
+
+                    <AppBarSeparator Margin="3,6" />
+
+                    <!-- Alignment -->
+                    <Button Style="{StaticResource CompactMenuButtonStyle}" ToolTipService.ToolTip="Align left (Ctrl+L)" Click="OnAlignLeftClick">
+                        <FontIcon Glyph="&#xE8E4;" FontSize="15" />
+                    </Button>
+                    <Button Style="{StaticResource CompactMenuButtonStyle}" ToolTipService.ToolTip="Align center (Ctrl+E)" Click="OnAlignCenterClick">
+                        <FontIcon Glyph="&#xE8E3;" FontSize="15" />
+                    </Button>
+                    <Button Style="{StaticResource CompactMenuButtonStyle}" ToolTipService.ToolTip="Align right (Ctrl+R)" Click="OnAlignRightClick">
+                        <FontIcon Glyph="&#xE8E2;" FontSize="15" />
+                    </Button>
+
+                    <AppBarSeparator Margin="3,6" />
+
+                    <!-- Lists -->
+                    <Button Style="{StaticResource CompactMenuButtonStyle}" ToolTipService.ToolTip="Bulleted list" Click="OnBulletListClick">
+                        <FontIcon Glyph="&#xE8FD;" FontSize="15" />
+                    </Button>
+                    <Button Style="{StaticResource CompactMenuButtonStyle}" ToolTipService.ToolTip="Numbered list" Click="OnNumberedListClick">
+                        <FontIcon Glyph="&#xE8A4;" FontSize="15" />
+                    </Button>
+                    <Button Style="{StaticResource CompactMenuButtonStyle}" ToolTipService.ToolTip="Checklist" Click="OnChecklistClick">
+                        <FontIcon Glyph="&#xE762;" FontSize="15" />
+                    </Button>
+
+                    <AppBarSeparator Margin="3,6" />
+
+                    <!-- Insert Objects: Table, Image, Shapes, Gridlines, Dividers/PageBreak/Blocks -->
+                    <Button Style="{StaticResource CompactMenuButtonStyle}" ToolTipService.ToolTip="Insert styled table" Click="OnInsertTableClick">
+                        <FontIcon Glyph="&#xF0E2;" FontSize="15" />
+                    </Button>
+                    <Button Style="{StaticResource CompactMenuButtonStyle}" ToolTipService.ToolTip="Insert image (or Ctrl+V)" Click="OnInsertImageClick">
+                        <FontIcon Glyph="&#xEB9F;" FontSize="15" />
+                    </Button>
+
+                    <DropDownButton Style="{StaticResource ToolbarDropDownStyle}" ToolTipService.ToolTip="Insert shape">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <FontIcon Glyph="&#xE739;" FontSize="14" />
+                            <TextBlock Text="Shape" FontSize="12.5" />
+                        </StackPanel>
+                        <DropDownButton.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem Text="Rectangle" Click="OnInsertRectClick" />
+                                <MenuFlyoutItem Text="Rounded rectangle" Click="OnInsertRoundRectClick" />
+                                <MenuFlyoutItem Text="Circle / Oval" Click="OnInsertEllipseClick" />
+                                <MenuFlyoutItem Text="Triangle" Click="OnInsertTriangleClick" />
+                                <MenuFlyoutItem Text="Diamond" Click="OnInsertDiamondClick" />
+                                <MenuFlyoutItem Text="Arrow" Click="OnInsertArrowClick" />
+                                <MenuFlyoutItem Text="Star" Click="OnInsertStarClick" />
+                                <MenuFlyoutItem Text="Line" Click="OnInsertLineShapeClick" />
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
+
+                    <DropDownButton Style="{StaticResource ToolbarDropDownStyle}" ToolTipService.ToolTip="Gridlines overlay">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <FontIcon Glyph="&#xE80A;" FontSize="14" />
+                            <TextBlock Text="Grid" FontSize="12.5" />
+                        </StackPanel>
+                        <DropDownButton.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem Text="None" Click="OnGridNoneClick" />
+                                <MenuFlyoutItem Text="Square grid" Click="OnGridSquareClick" />
+                                <MenuFlyoutItem Text="Ruled lines" Click="OnGridRuledClick" />
+                                <MenuFlyoutItem Text="Dot grid" Click="OnGridDotsClick" />
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
+
+                    <DropDownButton Style="{StaticResource ToolbarDropDownStyle}" ToolTipService.ToolTip="Insert dividers, page breaks, callouts, quotes &amp; code">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <FontIcon Glyph="&#xE710;" FontSize="14" />
+                            <TextBlock Text="Insert" FontSize="12.5" />
+                        </StackPanel>
+                        <DropDownButton.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem Text="Divider — Solid" Click="OnDividerSolidClick" />
+                                <MenuFlyoutItem Text="Divider — Dashed" Click="OnDividerDashedClick" />
+                                <MenuFlyoutItem Text="Divider — Dotted" Click="OnDividerDottedClick" />
+                                <MenuFlyoutItem Text="Divider — Double" Click="OnDividerDoubleClick" />
+                                <MenuFlyoutItem Text="Divider — Mango Accent" Click="OnDividerAccentClick" />
+                                <MenuFlyoutSeparator />
+                                <MenuFlyoutItem Text="Page break (Ctrl+Enter)" Click="OnPageBreakClick" />
+                                <MenuFlyoutItem Text="Vertical spacer" Click="OnSpacerClick" />
+                                <MenuFlyoutSeparator />
+                                <MenuFlyoutItem Text="Info callout" Click="OnCalloutInfoClick" />
+                                <MenuFlyoutItem Text="Tip callout" Click="OnCalloutTipClick" />
+                                <MenuFlyoutItem Text="Warning callout" Click="OnCalloutWarnClick" />
+                                <MenuFlyoutItem Text="Important callout" Click="OnCalloutImportantClick" />
+                                <MenuFlyoutItem Text="Blockquote" Click="OnQuoteClick" />
+                                <MenuFlyoutItem Text="Code block" Click="OnCodeBlockClick" />
+                                <MenuFlyoutSeparator />
+                                <MenuFlyoutItem Text="Time / Date (F5)" Click="OnInsertTimeDateClick" />
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- ROW 3: Workspace supporting up to 3 side-by-side Split Panes with draggable splitters -->
+        <Grid x:Name="EditorHost" Grid.Row="3" Background="#FFFFFF">
+            <Grid x:Name="SplitPanesGrid" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+
+            <!-- Drop zone overlay shown while dragging a tab to split side-by-side -->
+            <Border
+                x:Name="SplitDropZone"
+                Visibility="Collapsed"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Stretch"
+                Width="220"
+                Margin="12"
+                CornerRadius="10"
+                BorderThickness="2"
+                BorderBrush="#FF6A00"
+                Background="#22FF6A00"
+                AllowDrop="True"
+                DragOver="OnSplitDropZoneDragOver"
+                Drop="OnSplitDropZoneDrop">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8">
+                    <FontIcon Glyph="&#xF0E2;" FontSize="26" Foreground="#FF6A00" />
+                    <TextBlock Text="Drop to split pane" FontSize="13" FontWeight="SemiBold" Foreground="#FF6A00" />
+                </StackPanel>
+            </Border>
+
+            <!-- Collapsible Windows 11 Notepad Find/Replace Bar -->
+            <controls:FindReplaceBar
+                x:Name="FindBar"
+                Visibility="Collapsed"
+                FindNextRequested="OnFindNextRequested"
+                FindPreviousRequested="OnFindPreviousRequested"
+                ReplaceRequested="OnReplaceRequested"
+                ReplaceAllRequested="OnReplaceAllRequested"
+                CloseRequested="OnFindBarClosed" />
+
+            <!-- Subtle InfoBar for notifications -->
+            <InfoBar
+                x:Name="NotificationBar"
+                IsOpen="False"
+                IsClosable="True"
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Right"
+                Margin="16"
+                MaxWidth="460" />
+
+            <!-- Centered Settings View Overlay -->
+            <controls:SettingsView
+                x:Name="SettingsOverlay"
+                Visibility="Collapsed"
+                BackRequested="OnSettingsBackRequested"
+                EditorPreferencesChanged="OnEditorPreferencesChanged"
+                ShowShortcutsRequested="OnSettingsShortcutsRequested" />
+        </Grid>
+
+        <!-- ROW 4: Authentic Windows 11 Notepad Status Bar -->
+        <Border
+            x:Name="StatusBar"
+            Grid.Row="4"
+            Background="{ThemeResource LayerFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+            BorderThickness="0,1,0,0"
+            Height="30"
+            Padding="14,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                    <TextBlock x:Name="StatusLineColText" Text="Ln 1, Col 1" FontSize="11.5" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="StatusCharCountText" Text="0 characters" FontSize="11.5" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="StatusSaveStateText" Text="" FontSize="11.5" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="18" VerticalAlignment="Center">
+                    <TextBlock x:Name="StatusPanesText" Text="" FontSize="11.5" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    <TextBlock x:Name="StatusZoomText" Text="100%" FontSize="11.5" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="StatusLineEndingText" Text="Windows (CRLF)" FontSize="11.5" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="StatusEncodingText" Text="UTF-8" FontSize="11.5" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

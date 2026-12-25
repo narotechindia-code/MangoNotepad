@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <Company>NaroTech Studio</Company>
+    <Authors>NaroTech Studio</Authors>
+    <Product>MangoNotepad</Product>
+    <Copyright>© 2026 NaroTech Studio. All rights reserved.</Copyright>
+    <Version>26.12.25</Version>
+    <AssemblyVersion>26.12.25.0</AssemblyVersion>
+    <FileVersion>26.12.25.0</FileVersion>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

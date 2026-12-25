@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MangoNotepad.App/MangoNotepad.App.csproj" />
+    <Project Path="src/MangoNotepad.Core/MangoNotepad.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MangoNotepad.Core.Tests/MangoNotepad.Core.Tests.csproj" />
+  </Folder>
+</Solution>
