@@ -4,34 +4,34 @@
    ===================================================================== */
 
 :root {
-  color-scheme: light dark;
-  --bg-base: #f3f3f3;
-  --bg-ambient-1: rgba(255, 140, 26, 0.24);
-  --bg-ambient-2: rgba(0, 120, 212, 0.16);
-  --bg-ambient-3: rgba(255, 184, 77, 0.18);
+  color-scheme: light;
+  --bg-base: #f5f5f7;
+  --bg-ambient-1: rgba(255, 140, 26, 0.22);
+  --bg-ambient-2: rgba(0, 120, 212, 0.14);
+  --bg-ambient-3: rgba(255, 184, 77, 0.16);
 
-  --mica-header: rgba(246, 246, 246, 0.72);
-  --mica-surface: rgba(255, 255, 255, 0.62);
-  --mica-surface-strong: rgba(255, 255, 255, 0.80);
-  --mica-card: rgba(255, 255, 255, 0.70);
+  --mica-header: rgba(250, 250, 252, 0.78);
+  --mica-surface: rgba(255, 255, 255, 0.68);
+  --mica-surface-strong: rgba(255, 255, 255, 0.88);
+  --mica-card: rgba(255, 255, 255, 0.80);
   --mica-border: rgba(0, 0, 0, 0.08);
   --mica-border-strong: rgba(0, 0, 0, 0.14);
-  --mica-highlight: rgba(255, 255, 255, 0.85);
+  --mica-highlight: rgba(255, 255, 255, 0.90);
 
-  --text-primary: #1a1a1a;
-  --text-secondary: #4a4a4a;
-  --text-tertiary: #666666;
+  --text-primary: #161618;
+  --text-secondary: #46464c;
+  --text-tertiary: #63636b;
 
   --accent: #e65c00;
   --accent-hover: #cc5200;
   --accent-soft: rgba(255, 106, 0, 0.12);
   --accent-text: #ffffff;
 
-  --btn-secondary-bg: rgba(255, 255, 255, 0.76);
-  --btn-secondary-hover: rgba(255, 255, 255, 0.94);
+  --btn-secondary-bg: rgba(255, 255, 255, 0.82);
+  --btn-secondary-hover: rgba(255, 255, 255, 0.98);
 
-  --shadow-mica: 0 10px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 var(--mica-highlight);
-  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --shadow-mica: 0 12px 34px rgba(0, 0, 0, 0.08), inset 0 1px 0 var(--mica-highlight);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -42,39 +42,7 @@
   --container-max: 1320px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-base: #0b0b0d;
-    --bg-ambient-1: rgba(255, 118, 20, 0.11);
-    --bg-ambient-2: rgba(0, 120, 212, 0.10);
-    --bg-ambient-3: rgba(255, 140, 40, 0.05);
-
-    --mica-header: rgba(11, 11, 13, 0.84);
-    --mica-surface: rgba(14, 14, 16, 0.70);
-    --mica-surface-strong: rgba(11, 11, 13, 0.90);
-    --mica-card: rgba(23, 23, 26, 0.82);
-    --mica-border: rgba(255, 255, 255, 0.08);
-    --mica-border-strong: rgba(255, 255, 255, 0.13);
-    --mica-highlight: rgba(255, 255, 255, 0.06);
-
-    --text-primary: #ffffff;
-    --text-secondary: #c8c8ce;
-    --text-tertiary: #8e8e98;
-
-    --accent: #ff7a1a;
-    --accent-hover: #ff8e3b;
-    --accent-soft: rgba(255, 122, 26, 0.14);
-    --accent-text: #101012;
-
-    --btn-secondary-bg: rgba(255, 255, 255, 0.06);
-    --btn-secondary-hover: rgba(255, 255, 255, 0.12);
-
-    --shadow-mica: 0 20px 54px rgba(0, 0, 0, 0.58), inset 0 1px 0 var(--mica-highlight);
-    --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  }
-}
-
-/* Manual toggle when OS is Light -> switch to Windows 11 Black */
+/* Default is ALWAYS crisp Windows 11 White; toggle switches cleanly to Windows 11 Black */
 html:has(#theme-switch:checked) {
   color-scheme: dark;
   --bg-base: #0b0b0d;
@@ -99,39 +67,6 @@ html:has(#theme-switch:checked) {
   --btn-secondary-hover: rgba(255, 255, 255, 0.12);
   --shadow-mica: 0 20px 54px rgba(0, 0, 0, 0.58), inset 0 1px 0 var(--mica-highlight);
   --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-
-/* Manual toggle when OS is Dark -> switch to Windows 11 Light */
-@media (prefers-color-scheme: dark) {
-  html:has(#theme-switch:checked) {
-    color-scheme: light;
-    --bg-base: #f3f3f3;
-    --bg-ambient-1: rgba(255, 140, 26, 0.24);
-    --bg-ambient-2: rgba(0, 120, 212, 0.16);
-    --bg-ambient-3: rgba(255, 184, 77, 0.18);
-    --mica-header: rgba(246, 246, 246, 0.78);
-    --mica-surface: rgba(255, 255, 255, 0.68);
-    --mica-surface-strong: rgba(255, 255, 255, 0.86);
-    --mica-card: rgba(255, 255, 255, 0.78);
-    --mica-border: rgba(0, 0, 0, 0.08);
-    --mica-border-strong: rgba(0, 0, 0, 0.14);
-    --mica-highlight: rgba(255, 255, 255, 0.85);
-    --text-primary: #1a1a1a;
-    --text-secondary: #4a4a4a;
-    --text-tertiary: #666666;
-    --accent: #e65c00;
-    --accent-hover: #cc5200;
-    --accent-soft: rgba(255, 106, 0, 0.12);
-    --accent-text: #ffffff;
-    --btn-secondary-bg: rgba(255, 255, 255, 0.76);
-    --btn-secondary-hover: rgba(255, 255, 255, 0.94);
-    --shadow-mica: 0 10px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 var(--mica-highlight);
-    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-  }
-  html:has(#theme-switch:checked) .kc-keys kbd {
-    background: rgba(0, 0, 0, 0.05);
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
-  }
 }
 
 *, *::before, *::after {
@@ -298,13 +233,6 @@ img {
 .theme-icon-moon { display: block; }
 html:has(#theme-switch:checked) .theme-icon-sun { display: block; }
 html:has(#theme-switch:checked) .theme-icon-moon { display: none; }
-
-@media (prefers-color-scheme: dark) {
-  .theme-icon-sun { display: block; }
-  .theme-icon-moon { display: none; }
-  html:has(#theme-switch:checked) .theme-icon-sun { display: none; }
-  html:has(#theme-switch:checked) .theme-icon-moon { display: block; }
-}
 
 /* Pure-CSS mobile navigation */
 .nav-mobile {
@@ -695,9 +623,88 @@ html:has(#theme-switch:checked) .theme-icon-moon { display: none; }
   padding: clamp(72px, 10vw, 128px) 0 clamp(64px, 8vw, 110px);
 }
 
+.cinema-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(28px, 5vw, 64px);
+  margin-bottom: clamp(44px, 6vw, 76px);
+}
+
 .cinema-header {
-  max-width: 760px;
-  margin-bottom: clamp(40px, 6vw, 72px);
+  max-width: 740px;
+}
+
+/* 4-Square Fluid Folding Orange Sculpture (pure CSS 3D transform, zero JS) */
+.fold-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  flex-shrink: 0;
+}
+
+.fold-cube {
+  --cube-size: 124px;
+  --cube-inset: 3px;
+  --cube-radius: 18%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  transform: rotateZ(45deg);
+  filter: drop-shadow(0 14px 28px rgba(230, 92, 0, 0.24));
+  flex-shrink: 0;
+}
+
+.fold-cube-sm {
+  --cube-size: 18px;
+  --cube-inset: 0.75px;
+  --cube-radius: 22%;
+  filter: none;
+  margin-right: 2px;
+}
+
+.fold-sq {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.04);
+}
+
+.fold-sq::before {
+  content: "";
+  position: absolute;
+  inset: var(--cube-inset);
+  border-radius: var(--cube-radius);
+  transform-origin: 100% 100%;
+  animation: fold-fluid 3.2s infinite cubic-bezier(0.45, 0.05, 0.55, 0.95) both;
+  will-change: transform, opacity;
+}
+
+/* 4 distinct rich mango-orange shades arranged clockwise */
+.fold-sq-1::before { background: #e65c00; }
+.fold-sq-2 { transform: scale(1.04) rotateZ(90deg); }
+.fold-sq-2::before { background: #ff7a1a; animation-delay: 0.35s; }
+.fold-sq-3 { transform: scale(1.04) rotateZ(180deg); }
+.fold-sq-3::before { background: #ff9a42; animation-delay: 0.70s; }
+.fold-sq-4 { transform: scale(1.04) rotateZ(270deg); }
+.fold-sq-4::before { background: #ffbe7d; animation-delay: 1.05s; }
+
+@keyframes fold-fluid {
+  0%, 10% {
+    transform: perspective(calc(var(--cube-size) * 2.2)) rotateX(-180deg);
+    opacity: 0;
+  }
+  26%, 72% {
+    transform: perspective(calc(var(--cube-size) * 2.2)) rotateX(0deg);
+    opacity: 1;
+  }
+  90%, 100% {
+    transform: perspective(calc(var(--cube-size) * 2.2)) rotateY(180deg);
+    opacity: 0;
+  }
 }
 
 .cinema-header .section-title {
@@ -723,9 +730,9 @@ html:has(#theme-switch:checked) .theme-icon-moon { display: none; }
   border-radius: 22px;
   background:
     radial-gradient(62% 80% at 88% 18%, var(--card-glow, rgba(255, 122, 26, 0.14)), transparent 72%),
-    #fbfbfc;
+    #ffffff;
   border: 1px solid var(--mica-border-strong);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.50), inset 0 1px 0 var(--mica-highlight);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
   padding: clamp(28px, 4vw, 52px);
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -737,27 +744,11 @@ html:has(#theme-switch:checked) .theme-icon-moon { display: none; }
   transition: border-color 220ms ease, box-shadow 220ms ease;
 }
 
-@media (prefers-color-scheme: dark) {
-  .cinema-card {
-    background:
-      radial-gradient(62% 80% at 88% 18%, var(--card-glow, rgba(255, 122, 26, 0.14)), transparent 72%),
-      #141417;
-  }
-}
-
 html:has(#theme-switch:checked) .cinema-card {
   background:
     radial-gradient(62% 80% at 88% 18%, var(--card-glow, rgba(255, 122, 26, 0.14)), transparent 72%),
     #141417;
-}
-
-@media (prefers-color-scheme: dark) {
-  html:has(#theme-switch:checked) .cinema-card {
-    background:
-      radial-gradient(62% 80% at 88% 18%, var(--card-glow, rgba(255, 122, 26, 0.14)), transparent 72%),
-      #fbfbfc;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  }
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.50), inset 0 1px 0 var(--mica-highlight);
 }
 
 .cinema-card:hover {
@@ -858,7 +849,7 @@ html:has(#theme-switch:checked) .cinema-card {
   position: relative;
   border-radius: 16px;
   border: 1px solid var(--mica-border);
-  background: rgba(8, 8, 10, 0.65);
+  background: rgba(242, 242, 246, 0.86);
   padding: clamp(18px, 2.5vw, 28px);
   min-height: 290px;
   display: flex;
@@ -866,20 +857,12 @@ html:has(#theme-switch:checked) .cinema-card {
   justify-content: center;
   gap: 14px;
   overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+html:has(#theme-switch:checked) .cinema-stage {
+  background: rgba(8, 8, 10, 0.68);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-html:not(:has(#theme-switch:checked)) .cinema-stage {
-  background: rgba(242, 242, 246, 0.78);
-}
-
-@media (prefers-color-scheme: dark) {
-  html:not(:has(#theme-switch:checked)) .cinema-stage {
-    background: rgba(8, 8, 10, 0.68);
-  }
-  html:has(#theme-switch:checked) .cinema-stage {
-    background: rgba(242, 242, 246, 0.86);
-  }
 }
 
 /* 01: Split Panes Window Mockup */
@@ -1167,15 +1150,6 @@ html:has(#theme-switch:checked) .stage-canvas-dots {
   background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
 }
 
-@media (prefers-color-scheme: dark) {
-  .stage-canvas-dots {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-  }
-  html:has(#theme-switch:checked) .stage-canvas-dots {
-    background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px);
-  }
-}
-
 .canvas-image-box {
   position: relative;
   width: min(260px, 90%);
@@ -1266,20 +1240,8 @@ html:has(#theme-switch:checked) .stage-canvas-dots {
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
 }
 
-@media (prefers-color-scheme: dark) {
-  .fan-card {
-    background: #1a1a1f;
-  }
-}
-
 html:has(#theme-switch:checked) .fan-card {
   background: #1a1a1f;
-}
-
-@media (prefers-color-scheme: dark) {
-  html:has(#theme-switch:checked) .fan-card {
-    background: #ffffff;
-  }
 }
 
 .fc-1 { transform: rotate(-20deg) translateX(-48px); z-index: 1; }
@@ -1436,8 +1398,13 @@ html:has(#theme-switch:checked) .fan-card {
   padding: 3px 7px;
   border-radius: 5px;
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.05);
   border: 1px solid var(--mica-border-strong);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+}
+
+html:has(#theme-switch:checked) .kc-keys kbd {
+  background: rgba(255, 255, 255, 0.08);
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
 }
 
@@ -1642,6 +1609,14 @@ html:has(#theme-switch:checked) .fan-card {
     padding: 16px;
     min-height: 158px;
   }
+  .cinema-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .fold-showcase {
+    padding: 16px 0 8px 18px;
+  }
   .stage-split-body {
     grid-template-columns: 1fr;
     gap: 8px;
@@ -1664,7 +1639,12 @@ html:has(#theme-switch:checked) .fan-card {
 @media (prefers-reduced-motion: reduce) {
   .scroll-up,
   .scroll-down,
-  .cinema-card {
+  .cinema-card,
+  .fold-sq::before {
     animation: none;
+  }
+  .fold-sq::before {
+    opacity: 1;
+    transform: none;
   }
 }
