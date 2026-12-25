@@ -243,104 +243,325 @@
       </div>
     </section>
 
-    <!-- CREATIVE FEATURES SECTION -->
-    <section id="features" class="section">
+    <!-- CINEMATIC STICKY FEATURE DECK (Pure CSS Scroll-Driven Showcase) -->
+    <section id="features" class="section cinema-section">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Everything in one place</span>
-          <h2 class="section-title">Still feels like Notepad. Works like a studio.</h2>
+        <div class="cinema-header">
+          <span class="section-kicker">Inside MangoNotepad</span>
+          <h2 class="section-title">Still feels like Notepad.<br /><span class="accent">Works like a studio.</span></h2>
           <p class="section-desc">
-            No cluttered sidebars or separate modes to juggle. Every tab opens clean and ready for fast typing, with powerful creative tools waiting smoothly on top.
+            Five chapters of native Windows simplicity, layered with creative power right where your hands already are. Scroll to step through each canvas.
           </p>
         </div>
 
-        <div class="bento-grid">
-          <article class="bento-card wide">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
+        <div class="cinema-deck">
+          <!-- CHAPTER 01: SPLIT PANES -->
+          <article class="cinema-card" style="--idx: 0; --card-glow: rgba(255, 122, 26, 0.14);">
+            <div class="cinema-copy">
+              <div class="cinema-index">
+                <span class="cinema-num">01</span>
+                <span class="cinema-tag">Multi-Pane Workspace</span>
+              </div>
+              <h3>Up to three panes, side by side.</h3>
+              <p>
+                Drag any tab onto the edge drop zone, press <strong>Ctrl+Shift+\</strong>, or open a note in a split view. Resize smoothly with vertical dividers while every pane keeps its own cursor, scroll, and undo history.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Drag-to-split tabs</span>
+                <span class="chip">Smooth dividers</span>
+                <span class="chip">Independent history</span>
+              </div>
             </div>
-            <h3>Up to Three Side-by-Side Split Panes</h3>
-            <p>
-              Drag any tab right onto the edge drop zone, press Ctrl+Shift+\, or pick Open in split pane. Resize freely with smooth vertical dividers while every pane stays independent.
-            </p>
-            <div class="mini-window-mock" aria-hidden="true">
-              <div class="mini-pane-row">
-                <div class="mini-pane active">
-                  <div class="mini-line accent"></div>
-                  <div class="mini-line"></div>
-                  <div class="mini-line short"></div>
+
+            <div class="cinema-stage" aria-hidden="true">
+              <div class="stage-window">
+                <div class="stage-titlebar">
+                  <div class="stage-tabs">
+                    <span class="stage-tab active">
+                      <span class="tab-dot"></span>Notes.mnote
+                    </span>
+                    <span class="stage-tab">Specs.txt</span>
+                    <span class="stage-tab">Draft.md</span>
+                  </div>
+                  <div class="stage-win-dots">
+                    <span></span><span></span><span></span>
+                  </div>
                 </div>
-                <div class="mini-pane">
-                  <div class="mini-line"></div>
-                  <div class="mini-line accent"></div>
-                  <div class="mini-line short"></div>
-                </div>
-                <div class="mini-pane">
-                  <div class="mini-line short"></div>
-                  <div class="mini-line"></div>
-                  <div class="mini-line"></div>
+                <div class="stage-split-body">
+                  <div class="split-pane split-active">
+                    <div class="sp-label">Pane 1</div>
+                    <div class="sp-line w-accent w-60"></div>
+                    <div class="sp-line w-90"></div>
+                    <div class="sp-line w-75"></div>
+                    <div class="sp-line w-85"></div>
+                    <div class="sp-line w-45"></div>
+                  </div>
+                  <div class="split-divider"><span class="divider-handle"></span></div>
+                  <div class="split-pane">
+                    <div class="sp-label">Pane 2</div>
+                    <div class="sp-line w-70"></div>
+                    <div class="sp-line w-accent w-50"></div>
+                    <div class="sp-line w-90"></div>
+                    <div class="sp-line w-65"></div>
+                    <div class="sp-line w-80"></div>
+                  </div>
+                  <div class="split-divider"><span class="divider-handle"></span></div>
+                  <div class="split-pane">
+                    <div class="sp-label">Pane 3</div>
+                    <div class="sp-line w-55"></div>
+                    <div class="sp-line w-85"></div>
+                    <div class="sp-line w-75"></div>
+                    <div class="sp-line w-40"></div>
+                    <div class="sp-line w-accent w-65"></div>
+                  </div>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="bento-card">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <!-- CHAPTER 02: TABLES, CHECKLISTS & FORMAT PAINTER -->
+          <article class="cinema-card" style="--idx: 1; --card-glow: rgba(0, 120, 212, 0.14);">
+            <div class="cinema-copy">
+              <div class="cinema-index">
+                <span class="cinema-num">02</span>
+                <span class="cinema-tag">Rich Formatting &amp; Data</span>
+              </div>
+              <h3>Styled tables, checklists &amp; Format Painter.</h3>
+              <p>
+                Pick header colors, cell backgrounds, striped rows, borders, and alignment right inside any note. Copy text or entire table styles in one click using Format Painter, and check off tasks cleanly.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Format Painter</span>
+                <span class="chip">Table themes</span>
+                <span class="chip">Interactive checklists</span>
+              </div>
             </div>
-            <h3>Format Painter</h3>
-            <p>Copy fonts, colors, and alignment from text — or copy entire header, cell, and border styles from one table straight onto another.</p>
+
+            <div class="cinema-stage" aria-hidden="true">
+              <div class="stage-toolbar-float">
+                <span class="tb-key bold">B</span>
+                <span class="tb-key italic">I</span>
+                <span class="tb-key underline">U</span>
+                <span class="tb-sep"></span>
+                <span class="tb-swatch sw-orange"></span>
+                <span class="tb-swatch sw-blue"></span>
+                <span class="tb-swatch sw-green"></span>
+                <span class="tb-sep"></span>
+                <span class="tb-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  Paint Style
+                </span>
+              </div>
+
+              <div class="stage-table-card">
+                <div class="st-row st-head">
+                  <span>Milestone</span>
+                  <span>Owner</span>
+                  <span>Status</span>
+                </div>
+                <div class="st-row">
+                  <span>Launch Website</span>
+                  <span>Studio</span>
+                  <span class="st-pill ok">Done</span>
+                </div>
+                <div class="st-row st-alt">
+                  <span>Desktop Release</span>
+                  <span>Team</span>
+                  <span class="st-pill warn">Live</span>
+                </div>
+                <div class="st-row">
+                  <span>Docs &amp; Notes</span>
+                  <span>Azad</span>
+                  <span class="st-pill neutral">Ready</span>
+                </div>
+              </div>
+
+              <div class="stage-checklist">
+                <div class="ck-item done">
+                  <span class="ck-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="10" height="10"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span>Style table headers &amp; borders</span>
+                </div>
+                <div class="ck-item done">
+                  <span class="ck-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="10" height="10"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span>Apply Format Painter to section</span>
+                </div>
+                <div class="ck-item">
+                  <span class="ck-box"></span>
+                  <span>Export clean summary copy</span>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="bento-card half">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          <!-- CHAPTER 03: VISUAL CANVAS (SHAPES, IMAGES, GRIDLINES) -->
+          <article class="cinema-card" style="--idx: 2; --card-glow: rgba(255, 168, 52, 0.13);">
+            <div class="cinema-copy">
+              <div class="cinema-index">
+                <span class="cinema-num">03</span>
+                <span class="cinema-tag">Visual Studio Canvas</span>
+              </div>
+              <h3>Shapes, draggable images &amp; gridlines.</h3>
+              <p>
+                Paste clipboard screenshots once, drag them into position, and resize smoothly from corner grips. Layer vector shapes with custom fill, stroke, opacity, drop shadow, rotation, and labels over dot, ruled, or square paper.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Corner resize</span>
+                <span class="chip">Drop shadow &amp; opacity</span>
+                <span class="chip">Dot / Square / Ruled</span>
+              </div>
             </div>
-            <h3>Styled Tables &amp; Checklists</h3>
-            <p>Add rows and columns, pick header and cell colors, toggle striped rows and borders, and track interactive checklists right inside your note.</p>
+
+            <div class="cinema-stage stage-canvas-dots" aria-hidden="true">
+              <div class="canvas-image-box">
+                <div class="img-preview-inner">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="26" height="26"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  <span>Pasted Image</span>
+                </div>
+                <span class="grip tl"></span>
+                <span class="grip tr"></span>
+                <span class="grip bl"></span>
+                <span class="grip br"></span>
+              </div>
+
+              <div class="canvas-shape-flow">
+                <svg viewBox="0 0 260 120" width="260" height="120" fill="none">
+                  <defs>
+                    <filter id="cinemaGlow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#ff7a1a" flood-opacity="0.28"/>
+                    </filter>
+                  </defs>
+                  <path d="M58 60 L108 60" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-dasharray="4 4"/>
+                  <path d="M158 60 L198 60" stroke="rgba(255,122,26,0.75)" stroke-width="2"/>
+                  <polygon points="196,54 206,60 196,66" fill="#ff7a1a"/>
+                  <circle cx="34" cy="60" r="24" fill="rgba(255,122,26,0.16)" stroke="#ff7a1a" stroke-width="2" filter="url(#cinemaGlow)"/>
+                  <polygon points="133,30 163,60 133,90 103,60" fill="rgba(0,120,212,0.16)" stroke="#3b9eff" stroke-width="2"/>
+                  <rect x="206" y="38" width="44" height="44" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <div class="canvas-props-bar">
+                <span>Fill</span><span class="tb-swatch sw-orange"></span>
+                <span>Opacity <strong>90%</strong></span>
+                <span>Shadow <strong>On</strong></span>
+              </div>
+            </div>
           </article>
 
-          <article class="bento-card half">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <!-- CHAPTER 04: EXPORT ANYWHERE & OFFLINE RECOVERY -->
+          <article class="cinema-card" style="--idx: 3; --card-glow: rgba(46, 204, 113, 0.12);">
+            <div class="cinema-copy">
+              <div class="cinema-index">
+                <span class="cinema-num">04</span>
+                <span class="cinema-tag">Offline-First &amp; Export</span>
+              </div>
+              <h3>Save clean. Export anywhere.</h3>
+              <p>
+                Plain text stays pure plain text. When you want to share polished work, export directly to Word, paginated PDF, or Markdown. Automatic local saves and recovery snapshots keep your writing safe even without internet.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Pure plain text</span>
+                <span class="chip">Word, PDF &amp; MD</span>
+                <span class="chip">Crash recovery</span>
+              </div>
             </div>
-            <h3>Shapes, Images &amp; Visual Polish</h3>
-            <p>Drop in rectangles, circles, diamonds, stars, arrows, and lines with customizable fill, stroke, opacity, drop shadow, rotation, and labels. Paste screenshots once, drag to reposition, and resize with corner grips.</p>
-            <div class="chip-row">
-              <span class="chip">Drop shadow</span>
-              <span class="chip">Opacity</span>
-              <span class="chip">Stroke width</span>
-              <span class="chip">Corner resize</span>
-              <span class="chip">Dividers &amp; Page breaks</span>
+
+            <div class="cinema-stage" aria-hidden="true">
+              <div class="file-fan">
+                <div class="fan-card fc-1">
+                  <span class="fc-ext">.txt</span>
+                  <span class="fc-bar w-80"></span>
+                  <span class="fc-bar w-60"></span>
+                  <span class="fc-bar w-70"></span>
+                </div>
+                <div class="fan-card fc-2">
+                  <span class="fc-ext">.md</span>
+                  <span class="fc-bar w-accent w-50"></span>
+                  <span class="fc-bar w-85"></span>
+                  <span class="fc-bar w-65"></span>
+                </div>
+                <div class="fan-card fc-3">
+                  <span class="fc-ext accent">.mnote</span>
+                  <span class="fc-bar w-accent w-65"></span>
+                  <span class="fc-bar w-90"></span>
+                  <span class="fc-grid-mini"><span></span><span></span><span></span><span></span></span>
+                </div>
+                <div class="fan-card fc-4">
+                  <span class="fc-ext blue">.docx</span>
+                  <span class="fc-bar w-70"></span>
+                  <span class="fc-bar w-90"></span>
+                  <span class="fc-bar w-55"></span>
+                </div>
+                <div class="fan-card fc-5">
+                  <span class="fc-ext red">.pdf</span>
+                  <span class="fc-bar w-85"></span>
+                  <span class="fc-bar w-60"></span>
+                  <span class="fc-bar w-75"></span>
+                </div>
+              </div>
+
+              <div class="recovery-badge">
+                <span class="rec-dot"></span>
+                <span>Auto-saved locally &bull; Works offline</span>
+              </div>
             </div>
           </article>
 
-          <article class="bento-card half">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <!-- CHAPTER 05: PINNED NOTEPADS & KEYBOARD SHORTCUTS -->
+          <article class="cinema-card" style="--idx: 4; --card-glow: rgba(124, 92, 255, 0.13);">
+            <div class="cinema-copy">
+              <div class="cinema-index">
+                <span class="cinema-num">05</span>
+                <span class="cinema-tag">Speed &amp; Familiarity</span>
+              </div>
+              <h3>Pinned right beside the logo. Built for keys.</h3>
+              <p>
+                Open your most-used notes in one click from the pin menu beside the MangoNotepad logo. Reopen closed tabs, restore entire sessions, and navigate at full speed with classic Windows Notepad keyboard shortcuts.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Session restore</span>
+                <span class="chip">Quick pin menu</span>
+                <span class="chip">Classic shortcuts</span>
+              </div>
             </div>
-            <h3>Export Anywhere &amp; Stay Offline-First</h3>
-            <p>Save plain text cleanly whenever you only type words, or export rich notes straight to Word, PDF, and Markdown. Local auto-save and crash recovery keep every word safe without requiring an internet connection.</p>
-            <div class="chip-row">
-              <span class="chip">.txt</span>
-              <span class="chip">.mnote</span>
-              <span class="chip">.docx</span>
-              <span class="chip">.pdf</span>
-              <span class="chip">.md</span>
-            </div>
-          </article>
 
-          <article class="bento-card half">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6.01" y2="8"/><line x1="10" y1="8" x2="10.01" y2="8"/><line x1="14" y1="8" x2="14.01" y2="8"/><line x1="18" y1="8" x2="18.01" y2="8"/><line x1="7" y1="16" x2="17" y2="16"/></svg>
-            </div>
-            <h3>Pinned Tabs &amp; Complete Shortcuts</h3>
-            <p>Keep important notes one click away from the pin icon beside the logo, restore closed tabs and sessions, and fly through editing with familiar Windows Notepad shortcuts.</p>
-            <div class="chip-row">
-              <span class="chip">Ctrl+T</span>
-              <span class="chip">Ctrl+W</span>
-              <span class="chip">Ctrl+Shift+\</span>
-              <span class="chip">Ctrl+B / I / U</span>
+            <div class="cinema-stage" aria-hidden="true">
+              <div class="pin-bar-mock">
+                <img src="./assets/logo.png" alt="" width="20" height="20" />
+                <span class="pb-pin">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>
+                </span>
+                <span class="pb-sep"></span>
+                <span class="pb-pill active">Roadmap.mnote</span>
+                <span class="pb-pill">Meeting Notes</span>
+                <span class="pb-pill">Tasks</span>
+              </div>
+
+              <div class="keycap-grid">
+                <div class="kc-pair">
+                  <div class="kc-keys"><kbd>Ctrl</kbd><kbd>T</kbd></div>
+                  <span>New tab</span>
+                </div>
+                <div class="kc-pair">
+                  <div class="kc-keys"><kbd>Ctrl</kbd><kbd>W</kbd></div>
+                  <span>Close tab</span>
+                </div>
+                <div class="kc-pair">
+                  <div class="kc-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>\</kbd></div>
+                  <span>Split pane</span>
+                </div>
+                <div class="kc-pair">
+                  <div class="kc-keys"><kbd>Ctrl</kbd><kbd>B</kbd></div>
+                  <span>Bold text</span>
+                </div>
+                <div class="kc-pair">
+                  <div class="kc-keys"><kbd>Ctrl</kbd><kbd>H</kbd></div>
+                  <span>Replace</span>
+                </div>
+                <div class="kc-pair">
+                  <div class="kc-keys"><kbd>F3</kbd></div>
+                  <span>Find next</span>
+                </div>
+              </div>
             </div>
           </article>
         </div>
